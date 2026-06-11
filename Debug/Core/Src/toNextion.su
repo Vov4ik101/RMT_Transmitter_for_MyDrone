@@ -1,0 +1,7 @@
+../Core/Src/toNextion.c:7:6:sendFFFFFF	8	static
+../Core/Src/toNextion.c:16:6:print_string	16	static
+../Core/Src/toNextion.c:23:6:print_string_ISO8859	24	static
+../Core/Src/toNextion.c:35:6:print_dec	24	static
+../Core/Src/toNextion.c:52:6:print_float	48	static
+../Core/Src/toNextion.c:62:6:outText	16	static
+../Core/Src/toNextion.c:74:6:outNumber	16	static

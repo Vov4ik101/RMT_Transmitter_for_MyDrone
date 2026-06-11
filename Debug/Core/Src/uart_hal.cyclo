@@ -1,0 +1,9 @@
+uart_hal.c:4:6:UART_SendByte	1
+uart_hal.c:9:6:UART_SendString	1
+uart_hal.c:14:6:UART_SendInt	1
+uart_hal.c:21:6:UART_SendFloat	1
+uart_hal.c:28:6:UART_SendHex	1
+uart_hal.c:35:6:UART_SendNewLine	1
+uart_hal.c:40:9:UART_Receive_Byte_Blocking	1
+uart_hal.c:50:6:print_array	2
+uart_hal.c:58:6:print_reg	1

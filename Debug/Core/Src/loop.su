@@ -1,0 +1,7 @@
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_spi.h:290:22:LL_SPI_Enable	16	static
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h:804:22:LL_GPIO_SetOutputPin	16	static
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h:833:22:LL_GPIO_ResetOutputPin	16	static
+../Core/Src/loop.c:18:7:HAL_UART_RxCpltCallback	16	static
+../Core/Src/loop.c:48:6:loop	112	static
+../Core/Src/loop.c:143:6:inc_array	24	static
+../Core/Src/loop.c:152:9:process_command	8	static

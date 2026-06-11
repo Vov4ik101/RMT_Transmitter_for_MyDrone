@@ -1,0 +1,7 @@
+toNextion.c:7:6:sendFFFFFF	1
+toNextion.c:16:6:print_string	2
+toNextion.c:23:6:print_string_ISO8859	3
+toNextion.c:35:6:print_dec	5
+toNextion.c:52:6:print_float	1
+toNextion.c:62:6:outText	1
+toNextion.c:74:6:outNumber	1
