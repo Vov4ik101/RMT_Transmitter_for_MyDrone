@@ -294,6 +294,9 @@ static void MX_GPIO_Init(void)
   LL_GPIO_SetOutputPin(GPIOC, LL_GPIO_PIN_13);
 
   /**/
+  LL_GPIO_SetOutputPin(Micro_Lan_GPIO_Port, Micro_Lan_Pin);
+
+  /**/
   LL_GPIO_ResetOutputPin(GPIOA, CE_Pin|CSN_Pin);
 
   /**/
@@ -309,6 +312,14 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
   GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /**/
+  GPIO_InitStruct.Pin = Micro_Lan_Pin;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_MEDIUM;
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;
+  LL_GPIO_Init(Micro_Lan_GPIO_Port, &GPIO_InitStruct);
 
   /**/
   LL_GPIO_AF_SetEXTISource(LL_GPIO_AF_EXTI_PORTB, LL_GPIO_AF_EXTI_LINE0);

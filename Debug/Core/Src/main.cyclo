@@ -13,4 +13,4 @@ main.c:158:13:MX_SPI1_Init	1
 main.c:214:13:MX_USART1_UART_Init	2
 main.c:247:13:MX_USART3_UART_Init	2
 main.c:280:13:MX_GPIO_Init	1
-main.c:342:6:Error_Handler	1
+main.c:353:6:Error_Handler	1

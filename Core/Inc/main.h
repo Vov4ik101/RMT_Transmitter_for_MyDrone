@@ -71,6 +71,8 @@ void Error_Handler(void);
 #define CE_GPIO_Port GPIOA
 #define CSN_Pin LL_GPIO_PIN_4
 #define CSN_GPIO_Port GPIOA
+#define Micro_Lan_Pin LL_GPIO_PIN_6
+#define Micro_Lan_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

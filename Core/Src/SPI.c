@@ -42,7 +42,7 @@ uint8_t read_reg_NRF24(uint8_t reg){
 		data = SPI_Transfer(NOP);												// то регистр считывается следующим байтом
 	}
 	LL_GPIO_SetOutputPin(CSN_GPIO_Port,CSN_Pin );
-	HAL_Delay(2);
+//	HAL_Delay(2);
 	return data;
 }
 
@@ -132,7 +132,7 @@ uint8_t read_FIFO(uint8_t data[DATA_SIZE]){
 void rx_mode_NRF24(void){
 	set_bit_reg_NRF24(CONFIG, PRIM_RX);												// Для перехода в режим приема CONFIG.PRIM_RX = 1
 	SPI_CE_High();																	// Режим приема сохраняется, пока СЕ = 1
-	delay_us_loop(135);																	// Задержка на переход в режим приема
+	delay_us_loop(1);																	// Задержка на переход в режим приема
 }
 
 /************************************************************************************
@@ -162,93 +162,41 @@ void clear_flags(void){
 				ОТПРАВКА БАЙТ ДАННЫХ NRF24L01 И ПЕРЕКЛЮЧЕНИЕ НА ПРИЕМ
 ************************************************************************************/
 uint8_t send_data_NRF24(uint8_t data[DATA_SIZE]){
-	/*
-	uint8_t status=ERR;
+		uint8_t status = ERR; //Предварительно устанавливаем статус возврата ERR
+	    uint32_t timeout; // Переменная для ограничения таймаута ожидания подтверждения
+	    uint8_t reg_status; // Переменная для считывания регистра статуса
+	    set_bit_reg_NRF24(STATUS, TX_DS); // Сброс флага успешной передачи в регистре статус
+	    set_bit_reg_NRF24(STATUS, MAX_RT); // Сброс флага максимального кол-ва попыток передачи
 
-	send_cmd_NRF24(FLUSH_TX);														// Очистка буфера передатчика
-	set_bit_reg_NRF24(STATUS, TX_DS);												// Сброс флага успешной отправки пакета
-	set_bit_reg_NRF24(STATUS, MAX_RT);												// Сброс флага максимального числа попыток отправки пакета
-	//print_reg();
-	write_FIFO(data);																// Запись в буфер FIFO отправляемой информации
-	//print_reg();
-	tx_mode_NRF24();																// Запуск отправки байт данных из буфера
+	    write_FIFO(data); // Записываем данные для передачи в отправной буфер
+	    tx_mode_NRF24(); // Переходим в режим отправки
 
-	//UART_SendHex(read_reg_NRF24(FIFO_STATUS));
-
-	while ( (read_reg_NRF24(STATUS) & (1<<TX_DS|1<<MAX_RT)) == 0 ) {// Ожидание установки бита успешной передачи TX_DS или максимального числа попыток передачи MAX_RT
-		//print_reg();
-	}
-
-	if ((read_reg_NRF24(STATUS) & (1<<TX_DS)) != 0)	{								// Проверка флага успешной отправки пакета
-		status = OK;																// Если TX_DS = 1, то было принято подтверждение успешной отправки пакета
-	}else{
-		status = ERR;																// Если TX_DS = 0, то не было принято подтверждение успешной отправки пакета
-	}
-	set_bit_reg_NRF24(STATUS, MAX_RT); 												// Сброс флага MAX_RT
-	send_cmd_NRF24(FLUSH_TX);           											// Очистка TX FIFO
-	rx_mode_NRF24();																// Переключение на прием
-	return status;
-	*/
-	uint8_t status = ERR;
-	    uint32_t timeout;
-	    uint8_t reg_status;
-
-	    // ========== 1. Полный сброс состояния перед отправкой ==========
-	    // Очистка буферов (даже если они пусты — это безопасно)
-	    send_cmd_NRF24(FLUSH_TX);
-	    send_cmd_NRF24(FLUSH_RX);
-
-	    // Сброс всех флагов
-	    set_bit_reg_NRF24(STATUS, TX_DS);
-	    set_bit_reg_NRF24(STATUS, MAX_RT);
-	    set_bit_reg_NRF24(STATUS, RX_DR);
-
-	    // ========== 2. Короткая задержка для стабилизации ==========
-	    delay_us_loop(10);
-
-	    // ========== 3. Запись данных и запуск передачи ==========
-	    write_FIFO(data);
-	    tx_mode_NRF24();
-
-	    // ========== 4. Ожидание с таймаутом ==========
 	    timeout = HAL_GetTick();
 	    while (1) {
-	        reg_status = read_reg_NRF24(STATUS);
+	        reg_status = read_reg_NRF24(STATUS); //Читаем регистр статуса
 
 	        if (reg_status & (1 << TX_DS)) {
-	            status = OK;
-	            break;
+	            status = OK; // Если бит успешной передачи сообщения установлен в 1, то статус OK
+	            break; //Выходим из цикла while
 	        }
 
 	        if (reg_status & (1 << MAX_RT)) {
-	            status = ERR;
-	            break;
+	            status = ERR; // Если бит максимального кол-ва попыток передачи установлен в 1, то статус ERR
+	            break; //Выходим из цикла while
 	        }
 
-	        if (HAL_GetTick() - timeout > 50) {  // 50 мс таймаут
-	            status = ERR;
-	            break;
+	        if (HAL_GetTick() - timeout > 50) {  // 100 мс таймаут
+	            status = ERR; // Если больше 50мс не устанавливается ниодин флаг, то статус ERR
+	            break;//выход из цикла while
 	        }
 	    }
-
-	    // ========== 5. ВСЕГДА очищаем состояние ==========
 	    if (status == OK) {
-	        // Успех: просто сбрасываем флаг TX_DS
-	        set_bit_reg_NRF24(STATUS, TX_DS);
+	        set_bit_reg_NRF24(STATUS, TX_DS); // сбрасываем флаг успешной передачи TX_DS
 	    } else {
-	        // Ошибка: полная очистка
-	        set_bit_reg_NRF24(STATUS, MAX_RT);  // Сброс флага MAX_RT
-	        send_cmd_NRF24(FLUSH_TX);            // Очистка TX FIFO
-	        send_cmd_NRF24(FLUSH_RX);            // Очистка RX FIFO
-	        clear_flags();                       // Сброс всех флагов
+		    set_bit_reg_NRF24(STATUS, TX_DS); // Сброс флага успешной передачи в регистре статус
+		    set_bit_reg_NRF24(STATUS, MAX_RT); // Сброс флага максимального кол-ва попыток передачи
 	    }
-
-	    // ========== 6. Возврат в режим приёма ==========
-	    rx_mode_NRF24();
-
-	    // ========== 7. Дополнительная задержка для стабилизации ==========
-	    delay_us_loop(50);
-
+	    rx_mode_NRF24(); // Возврат в режим приёма
 	    return status;
 }
 

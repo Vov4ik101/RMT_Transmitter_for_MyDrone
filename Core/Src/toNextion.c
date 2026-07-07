@@ -52,7 +52,7 @@ void print_dec(uint16_t data)
 void print_float(float data)
 {
 	    char buffer[32];
-	    sprintf(buffer, "%.2f", data);
+	    sprintf(buffer, "%.3f", data);
 	    UART_SendString(&huart3, buffer);
 }
 

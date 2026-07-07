@@ -1,0 +1,12 @@
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h:804:22:LL_GPIO_SetOutputPin	16	static
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h:833:22:LL_GPIO_ResetOutputPin	16	static
+../Core/Src/MicroLan.c:5:9:Check_Lan	16	static,ignoring_inline_asm
+../Core/Src/MicroLan.c:25:6:Wire_UP	8	static
+../Core/Src/MicroLan.c:30:6:Wire_DW	8	static
+../Core/Src/MicroLan.c:40:6:Wire_UP_Power	8	static
+../Core/Src/MicroLan.c:54:9:ResLAN	8	static,ignoring_inline_asm
+../Core/Src/MicroLan.c:80:6:Slot_0	8	static,ignoring_inline_asm
+../Core/Src/MicroLan.c:89:6:Slot_1	8	static,ignoring_inline_asm
+../Core/Src/MicroLan.c:99:6:wr8LAN	24	static
+../Core/Src/MicroLan.c:109:9:Rd_Slot	16	static,ignoring_inline_asm
+../Core/Src/MicroLan.c:124:9:rd8LAN	16	static

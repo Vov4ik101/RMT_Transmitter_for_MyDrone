@@ -25,9 +25,9 @@
 ../Core/Src/SPI.c:141:6:tx_mode_NRF24	8	static
 ../Core/Src/SPI.c:154:6:clear_flags	16	static
 ../Core/Src/SPI.c:164:9:send_data_NRF24	32	static
-../Core/Src/SPI.c:258:6:set_tx_addr	24	static
-../Core/Src/SPI.c:276:6:set_rx_addr	24	static
-../Core/Src/SPI.c:288:6:init_NRF24L01	40	static
-../Core/Src/SPI.c:329:6:reset_nrf_pins	8	static
-../Core/Src/SPI.c:351:6:reset_spi_peripheral	72	static
-../Core/Src/SPI.c:398:6:full_system_recovery	40	static
+../Core/Src/SPI.c:206:6:set_tx_addr	24	static
+../Core/Src/SPI.c:224:6:set_rx_addr	24	static
+../Core/Src/SPI.c:236:6:init_NRF24L01	40	static
+../Core/Src/SPI.c:277:6:reset_nrf_pins	8	static
+../Core/Src/SPI.c:299:6:reset_spi_peripheral	72	static
+../Core/Src/SPI.c:346:6:full_system_recovery	40	static

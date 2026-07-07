@@ -25,9 +25,9 @@ SPI.c:132:6:rx_mode_NRF24	1
 SPI.c:141:6:tx_mode_NRF24	1
 SPI.c:154:6:clear_flags	1
 SPI.c:164:9:send_data_NRF24	5
-SPI.c:258:6:set_tx_addr	3
-SPI.c:276:6:set_rx_addr	2
-SPI.c:288:6:init_NRF24L01	5
-SPI.c:329:6:reset_nrf_pins	1
-SPI.c:351:6:reset_spi_peripheral	1
-SPI.c:398:6:full_system_recovery	5
+SPI.c:206:6:set_tx_addr	3
+SPI.c:224:6:set_rx_addr	2
+SPI.c:236:6:init_NRF24L01	5
+SPI.c:277:6:reset_nrf_pins	1
+SPI.c:299:6:reset_spi_peripheral	1
+SPI.c:346:6:full_system_recovery	5

@@ -1,7 +1,6 @@
 stm32f1xx_ll_spi.h:290:22:LL_SPI_Enable	1
 stm32f1xx_ll_gpio.h:804:22:LL_GPIO_SetOutputPin	1
 stm32f1xx_ll_gpio.h:833:22:LL_GPIO_ResetOutputPin	1
-loop.c:18:7:HAL_UART_RxCpltCallback	6
-loop.c:48:6:loop	15
-loop.c:143:6:inc_array	3
-loop.c:152:9:process_command	3
+loop.c:42:6:HAL_UART_RxCpltCallback	6
+loop.c:67:6:loop	35
+loop.c:309:9:process_command	21

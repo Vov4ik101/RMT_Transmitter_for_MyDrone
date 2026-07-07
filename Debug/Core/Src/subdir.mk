@@ -5,6 +5,7 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
+../Core/Src/MicroLan.c \
 ../Core/Src/SPI.c \
 ../Core/Src/dwt_delay.c \
 ../Core/Src/loop.c \
@@ -18,6 +19,7 @@ C_SRCS += \
 ../Core/Src/uart_hal.c 
 
 OBJS += \
+./Core/Src/MicroLan.o \
 ./Core/Src/SPI.o \
 ./Core/Src/dwt_delay.o \
 ./Core/Src/loop.o \
@@ -31,6 +33,7 @@ OBJS += \
 ./Core/Src/uart_hal.o 
 
 C_DEPS += \
+./Core/Src/MicroLan.d \
 ./Core/Src/SPI.d \
 ./Core/Src/dwt_delay.d \
 ./Core/Src/loop.d \
@@ -51,7 +54,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/SPI.cyclo ./Core/Src/SPI.d ./Core/Src/SPI.o ./Core/Src/SPI.su ./Core/Src/dwt_delay.cyclo ./Core/Src/dwt_delay.d ./Core/Src/dwt_delay.o ./Core/Src/dwt_delay.su ./Core/Src/loop.cyclo ./Core/Src/loop.d ./Core/Src/loop.o ./Core/Src/loop.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/stm32f1xx_hal_msp.cyclo ./Core/Src/stm32f1xx_hal_msp.d ./Core/Src/stm32f1xx_hal_msp.o ./Core/Src/stm32f1xx_hal_msp.su ./Core/Src/stm32f1xx_it.cyclo ./Core/Src/stm32f1xx_it.d ./Core/Src/stm32f1xx_it.o ./Core/Src/stm32f1xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f1xx.cyclo ./Core/Src/system_stm32f1xx.d ./Core/Src/system_stm32f1xx.o ./Core/Src/system_stm32f1xx.su ./Core/Src/toNextion.cyclo ./Core/Src/toNextion.d ./Core/Src/toNextion.o ./Core/Src/toNextion.su ./Core/Src/uart_hal.cyclo ./Core/Src/uart_hal.d ./Core/Src/uart_hal.o ./Core/Src/uart_hal.su
+	-$(RM) ./Core/Src/MicroLan.cyclo ./Core/Src/MicroLan.d ./Core/Src/MicroLan.o ./Core/Src/MicroLan.su ./Core/Src/SPI.cyclo ./Core/Src/SPI.d ./Core/Src/SPI.o ./Core/Src/SPI.su ./Core/Src/dwt_delay.cyclo ./Core/Src/dwt_delay.d ./Core/Src/dwt_delay.o ./Core/Src/dwt_delay.su ./Core/Src/loop.cyclo ./Core/Src/loop.d ./Core/Src/loop.o ./Core/Src/loop.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/stm32f1xx_hal_msp.cyclo ./Core/Src/stm32f1xx_hal_msp.d ./Core/Src/stm32f1xx_hal_msp.o ./Core/Src/stm32f1xx_hal_msp.su ./Core/Src/stm32f1xx_it.cyclo ./Core/Src/stm32f1xx_it.d ./Core/Src/stm32f1xx_it.o ./Core/Src/stm32f1xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f1xx.cyclo ./Core/Src/system_stm32f1xx.d ./Core/Src/system_stm32f1xx.o ./Core/Src/system_stm32f1xx.su ./Core/Src/toNextion.cyclo ./Core/Src/toNextion.d ./Core/Src/toNextion.o ./Core/Src/toNextion.su ./Core/Src/uart_hal.cyclo ./Core/Src/uart_hal.d ./Core/Src/uart_hal.o ./Core/Src/uart_hal.su
 
 .PHONY: clean-Core-2f-Src
 

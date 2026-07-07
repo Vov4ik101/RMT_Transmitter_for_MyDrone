@@ -1,0 +1,12 @@
+stm32f1xx_ll_gpio.h:804:22:LL_GPIO_SetOutputPin	1
+stm32f1xx_ll_gpio.h:833:22:LL_GPIO_ResetOutputPin	1
+MicroLan.c:5:9:Check_Lan	1
+MicroLan.c:25:6:Wire_UP	1
+MicroLan.c:30:6:Wire_DW	1
+MicroLan.c:40:6:Wire_UP_Power	1
+MicroLan.c:54:9:ResLAN	5
+MicroLan.c:80:6:Slot_0	1
+MicroLan.c:89:6:Slot_1	1
+MicroLan.c:99:6:wr8LAN	4
+MicroLan.c:109:9:Rd_Slot	1
+MicroLan.c:124:9:rd8LAN	4
